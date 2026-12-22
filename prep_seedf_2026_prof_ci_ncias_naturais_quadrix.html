@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prep SEEDF 2026 | Prof. Ciências Naturais (Quadrix)</title>
+  <style>
+    /* =========================================================================
+       DESIGN TOKENS & TEMA (CLARO / ESCURO) - 100% AUTOCONTIDO
+       ========================================================================= */
+    :root {
+      --bg-app: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-sidebar: #0b2e2c;
+      --bg-sidebar-hover: #134440;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-sidebar: #e2e8f0;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #ccfbf1;
+      --primary-text: #0f766e;
+      --accent: #0284c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --success: #059669;
+      --success-soft: #d1fae5;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    html.dark {
+      --bg-app: #020617;
+      --bg-surface: #0f172a;
+      --bg-subtle: #1e293b;
+      --bg-sidebar: #041d1b;
+      --bg-sidebar-hover: #0d3633;
+      --border: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #14b8a6;
+      --primary-hover: #0d9488;
+      --primary-soft: rgba(20, 184, 166, 0.16);
+      --primary-text: #5eead4;
+      --danger-soft: rgba(220, 38, 38, 0.18);
+      --warning-soft: rgba(217, 119, 6, 0.18);
+      --success-soft: rgba(5, 150, 105, 0.18);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    /* Layout Principal */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 268px;
+      background-color: var(--bg-sidebar);
+      color: var(--text-sidebar);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      flex-shrink: 0;
+      z-index: 50;
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar-header {
+      padding: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(20, 184, 166, 0.2);
+      border: 1px solid rgba(94, 234, 212, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 14px; font-weight: 700; color: #fff; line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: #5eead4; font-weight: 500; margin-top: 2px; }
+
+    .nav-list {
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-sidebar-hover);
+      color: #ffffff;
+    }
+
+    .nav-btn.active {
+      background: rgba(20, 184, 166, 0.22);
+      color: #5eead4;
+      border-color: rgba(94, 234, 212, 0.28);
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      padding: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-sidebar {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.15s;
+    }
+
+    .btn-sidebar:hover { background: rgba(255, 255, 255, 0.14); }
+
+    /* Mobile Topbar & Overlay */
+    .mobile-topbar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mobile-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.6);
+      z-index: 45;
+    }
+
+    .mobile-close {
+      display: none;
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 20px;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    /* Main Content */
+    .main-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .main-content {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 24px 60px;
+    }
+
+    .tab-section { display: none; animation: fadeIn 0.2s ease; }
+    .tab-section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography & Headers */
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .page-title { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+    .page-sub { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .badge-primary { background: var(--primary-soft); color: var(--primary-text); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-neutral { background: var(--bg-subtle); color: var(--text-muted); }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-milestones { grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); }
+    .stack { display: flex; flex-direction: column; gap: 18px; }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--bg-subtle); color: var(--text-main); border-color: var(--border); }
+    .btn-secondary:hover { filter: brightness(0.95); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-danger:hover { filter: brightness(0.95); }
+    .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: var(--radius-sm); }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-app);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13.5px;
+      transition: border-color 0.15s;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Marcos / Countdown */
+    .milestone-card {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .milestone-card.alert-2days {
+      border-color: var(--warning);
+      background: var(--warning-soft);
+    }
+
+    .milestone-card.highlight {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .milestone-card.highlight .m-sub { color: #ccfbf1; }
+    .m-title { font-size: 12.5px; font-weight: 700; line-height: 1.3; }
+    .m-days { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .m-sub { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+
+    /* KPIs */
+    .kpi-val { font-size: 28px; font-weight: 800; margin-top: 8px; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    /* Pills de filtro */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Checklist & Tópicos */
+    .task-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .task-row:last-child { border-bottom: none; }
+    .task-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .task-done { text-decoration: line-through; color: var(--text-muted); }
+
+    .topic-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .topic-row:last-child { border-bottom: none; }
+    .topic-name { font-size: 13.5px; font-weight: 500; flex: 1; }
+
+    .status-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      min-width: 116px;
+      text-align: center;
+      transition: transform 0.1s;
+    }
+    .status-btn:active { transform: scale(0.96); }
+    .st-nao { background: var(--bg-subtle); color: var(--text-muted); }
+    .st-andamento { background: var(--warning-soft); color: var(--warning); }
+    .st-dominado { background: var(--success-soft); color: var(--success); }
+
+    /* Tabela Responsiva */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+
+    /* Discursivas & Sliders */
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: var(--radius-lg);
+    }
+    .timer-digits {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary-text);
+      min-width: 82px;
+      text-align: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Flashcards 3D */
+    .fc-scene {
+      perspective: 1000px;
+      min-height: 230px;
+      width: 100%;
+    }
+    .fc-card {
+      position: relative;
+      width: 100%;
+      min-height: 230px;
+      transform-style: preserve-3d;
+      transition: transform 0.45s ease;
+      cursor: pointer;
+    }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid var(--border);
+      background: var(--bg-subtle);
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      background: var(--bg-sidebar);
+      color: #f8fafc;
+      border-color: var(--primary);
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      animation: fadeIn 0.2s ease;
+    }
+    .toast.error { background: var(--danger); }
+    .toast.success { background: var(--primary); }
+
+    /* Responsividade Mobile */
+    @media (max-width: 960px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        transform: translateX(-100%);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-topbar { display: flex; }
+      .mobile-overlay.open { display: block; }
+      .mobile-close { display: inline-block; }
+      .main-content { padding: 18px 14px 48px; }
+    }
+
+    @media (max-width: 520px) {
+      .grid-4 { grid-template-columns: 1fr; }
+      .topic-row { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Overlay Mobile -->
+    <div id="mobile-overlay" class="mobile-overlay" onclick="toggleMobileMenu(false)"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon">🔬</div>
+          <div>
+            <div class="brand-title">Prep SEEDF 2026</div>
+            <div class="brand-sub">Ciências Naturais • Quadrix</div>
+          </div>
+        </div>
+        <button class="mobile-close" onclick="toggleMobileMenu(false)" aria-label="Fechar menu">✕</button>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-btn active" data-tab="painel" onclick="switchTab('painel')">📊 Painel &amp; Marcos</button>
+        <button class="nav-btn" data-tab="cronograma" onclick="switchTab('cronograma')">📅 Cronograma (5 Fases)</button>
+        <button class="nav-btn" data-tab="edital" onclick="switchTab('edital')">📋 Edital Verticalizado</button>
+        <button class="nav-btn" data-tab="simulados" onclick="switchTab('simulados')">🎯 Simulados (Quadrix)</button>
+        <button class="nav-btn" data-tab="discursivas" onclick="switchTab('discursivas')">✍️ Discursivas (Red. + Caso)</button>
+        <button class="nav-btn" data-tab="flashcards" onclick="switchTab('flashcards')">🗂️ Caderno de Erros</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="footer-row">
+          <span style="font-size:12px;color:#94a3b8;">Tema</span>
+          <button class="btn-sidebar" style="flex:0 0 auto;padding:6px 12px;" onclick="toggleDarkMode()" id="theme-btn">🌙 Escuro</button>
+        </div>
+        <div class="footer-row">
+          <button class="btn-sidebar" onclick="exportBackup()">⬇ Exportar JSON</button>
+          <label class="btn-sidebar" style="cursor:pointer;">
+            ⬆ Importar
+            <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+          </label>
+        </div>
+        <div style="font-size:11px;color:#64748b;text-align:center;">Salvamento automático ativo</div>
+      </div>
+    </aside>
+
+    <!-- Área Principal -->
+    <div class="main-wrap">
+      <!-- Topbar Mobile -->
+      <header class="mobile-topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="btn btn-secondary btn-sm" onclick="toggleMobileMenu(true)" aria-label="Abrir menu">☰</button>
+          <div>
+            <div id="mobile-title" style="font-weight:700;font-size:14px;">Painel &amp; Marcos</div>
+            <div style="font-size:11px;color:var(--primary-text);font-weight:600;">Edital nº 50/2026 • Cargo 6</div>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="toggleDarkMode()">🌓</button>
+      </header>
+
+      <main class="main-content">
+
+        <!-- =============================================================== -->
+        <!-- ABA 1: PAINEL & MARCOS                                          -->
+        <!-- =============================================================== -->
+        <section id="tab-painel" class="tab-section active">
+          <div class="page-header">
+            <div>
+              <span class="badge badge-primary" style="margin-bottom:8px;">Edital nº 50/2026 • Prof. Ciências Naturais (40h)</span>
+              <h1 class="page-title">Painel &amp; Marcos do Concurso</h1>
+              <p class="page-sub">Acompanhamento integrado: da entrega da tese até a posse na SEEDF.</p>
+            </div>
+            <div id="today-label" style="font-size:12.5px;color:var(--text-muted);font-weight:600;"></div>
+          </div>
+
+          <div class="stack">
+            <!-- Contagem Regressiva -->
+            <div class="card">
+              <div class="card-title">
+                <span>Contagem Regressiva dos Marcos Reais</span>
+                <span class="badge badge-warning">⚠ Isenção Mesário: apenas 2 dias (07–08/01)</span>
+              </div>
+              <div id="milestones-grid" class="grid grid-milestones"></div>
+            </div>
+
+            <!-- Cards de Resumo -->
+            <div class="grid grid-4">
+              <div class="card">
+                <div class="label">Edital Dominado</div>
+                <div id="kpi-edital" class="kpi-val">0%</div>
+                <div id="kpi-edital-sub" class="kpi-sub">0 de 0 tópicos</div>
+              </div>
+              <div class="card">
+                <div class="label">Cronograma Concluído</div>
+                <div id="kpi-crono" class="kpi-val">0%</div>
+                <div id="kpi-crono-sub" class="kpi-sub">0 tarefas • 0h registradas</div>
+              </div>
+              <div class="card">
+                <div class="label">Última Nota Líquida</div>
+                <div id="kpi-simulado" class="kpi-val">—</div>
+                <div id="kpi-simulado-sub" class="kpi-sub">Nenhum simulado salvo</div>
+              </div>
+              <div class="card">
+                <div class="label">Caderno de Erros</div>
+                <div id="kpi-fc" class="kpi-val">0</div>
+                <div class="kpi-sub">Flashcards criados</div>
+              </div>
+            </div>
+
+            <!-- Simulador Rápido de Títulos -->
+            <div class="card">
+              <div class="card-title">
+                <span>Simulador de Avaliação de Títulos (Teto: 4,00 pts)</span>
+                <span id="titles-total-badge" class="badge badge-success" style="font-size:14px;">Total: 0,00 / 4,00</span>
+              </div>
+              <div class="grid grid-4">
+                <label class="milestone-card" style="cursor:pointer;">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <input type="checkbox" id="tit-doutorado" onchange="updateTitlesCalc()" />
+                    <span class="m-title">Doutorado</span>
+                  </div>
+                  <span class="m-sub">+1,76 pt (máx. 1,76) • Não aceita ata de defesa</span>
+                </label>
+
+                <label class="milestone-card" style="cursor:pointer;">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <input type="checkbox" id="tit-mestrado" onchange="updateTitlesCalc()" />
+                    <span class="m-title">Mestrado</span>
+                  </div>
+                  <span class="m-sub">+0,88 pt (máx. 0,88)</span>
+                </label>
+
+                <div class="milestone-card">
+                  <span class="m-title">Especialização (360h+)</span>
+                  <select id="tit-espec" class="select" style="padding:6px 8px;font-size:12px;" onchange="updateTitlesCalc()">
+                    <option value="0">0 cursos (0,00 pt)</option>
+                    <option value="0.44">1 curso (+0,44 pt)</option>
+                    <option value="0.88">2 cursos (+0,88 pt)</option>
+                  </select>
+                </div>
+
+                <div class="milestone-card">
+                  <span class="m-title">Aprovações Concursos/PS</span>
+                  <select id="tit-aprov" class="select" style="padding:6px 8px;font-size:12px;" onchange="updateTitlesCalc()">
+                    <option value="0">0 aprovações (0,00 pt)</option>
+                    <option value="0.24">1 aprovação (+0,24 pt)</option>
+                    <option value="0.48">2 aprovações (+0,48 pt)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- ABA 2: CRONOGRAMA (5 FASES)                                     -->
+        <!-- =============================================================== -->
+        <section id="tab-cronograma" class="tab-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Cronograma de Preparação (5 Fases)</h1>
+              <p class="page-sub">De 26/12/2026 até a prova discursiva em 01/08/2027. Marque tarefas e registre suas horas.</p>
+            </div>
+            <div id="crono-total-hours" class="badge badge-primary" style="font-size:13px;padding:7px 14px;">Total: 0h estudadas</div>
+          </div>
+
+          <div class="stack">
+            <div class="filter-bar" id="phase-filters">
+              <button class="pill active" data-phase="all" onclick="setPhaseFilter('all')">Todas as Fases</button>
+              <button class="pill" data-phase="1" onclick="setPhaseFilter(1)">Fase 1: Recesso + Tese</button>
+              <button class="pill" data-phase="2" onclick="setPhaseFilter(2)">Fase 2: Janela de Ouro</button>
+              <button class="pill" data-phase="3" onclick="setPhaseFilter(3)">Fase 3: Volta às Aulas</button>
+              <button class="pill" data-phase="4" onclick="setPhaseFilter(4)">Fase 4: Reta Final Obj.</button>
+              <button class="pill" data-phase="5" onclick="setPhaseFilter(5)">Fase 5: Pós-Objetiva</button>
+            </div>
+
+            <div id="schedule-list" class="stack"></div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- ABA 3: EDITAL VERTICALIZADO                                     -->
+        <!-- =============================================================== -->
+        <section id="tab-edital" class="tab-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Edital Verticalizado — Cargo 6</h1>
+              <p class="page-sub">Clique no botão de status de cada tópico para alternar: Não iniciado → Em andamento → Dominado.</p>
+            </div>
+            <div class="filter-bar">
+              <button class="pill active" data-eb="all" onclick="setEditalBlockFilter('all')">Todos (120 itens)</button>
+              <button class="pill" data-eb="basicos" onclick="setEditalBlockFilter('basicos')">Básicos (30)</button>
+              <button class="pill" data-eb="complementares" onclick="setEditalBlockFilter('complementares')">Complementares (40)</button>
+              <button class="pill" data-eb="especificos" onclick="setEditalBlockFilter('especificos')">Específicos (50)</button>
+            </div>
+          </div>
+
+          <div id="edital-blocks" class="stack"></div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- ABA 4: SIMULADOS (QUADRIX)                                      -->
+        <!-- =============================================================== -->
+        <section id="tab-simulados" class="tab-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Simulados no Padrão Quadrix (+1 / -1)</h1>
+              <p class="page-sub">Verificação automática dos mínimos eliminatórios do Edital nº 50/2026.</p>
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="card">
+              <div class="card-title">
+                <span>Registrar Novo Simulado (120 itens)</span>
+                <input type="date" id="sim-date" class="input" style="width:auto;padding:6px 10px;font-size:12px;" />
+              </div>
+
+              <form onsubmit="saveSimulado(event)" class="stack">
+                <div class="grid grid-3">
+                  <!-- Básicos -->
+                  <div class="milestone-card">
+                    <div class="m-title">Básicos (30 itens • Mín. 8)</div>
+                    <div class="grid grid-2" style="gap:8px;">
+                      <div>
+                        <label class="label">Certas (+1)</label>
+                        <input type="number" id="sim-b-c" min="0" max="30" value="0" oninput="calcSimuladoPreview()" class="input" />
+                      </div>
+                      <div>
+                        <label class="label">Erradas (-1)</label>
+                        <input type="number" id="sim-b-e" min="0" max="30" value="0" oninput="calcSimuladoPreview()" class="input" />
+                      </div>
+                    </div>
+                    <div id="sim-b-res" class="m-sub">Líquida: 0 • Branco: 30</div>
+                  </div>
+
+                  <!-- Complementares -->
+                  <div class="milestone-card">
+                    <div class="m-title">Complementares (40 itens • Mín. 12)</div>
+                    <div class="grid grid-2" style="gap:8px;">
+                      <div>
+                        <label class="label">Certas (+1)</label>
+                        <input type="number" id="sim-c-c" min="0" max="40" value="0" oninput="calcSimuladoPreview()" class="input" />
+                      </div>
+                      <div>
+                        <label class="label">Erradas (-1)</label>
+                        <input type="number" id="sim-c-e" min="0" max="40" value="0" oninput="calcSimuladoPreview()" class="input" />
+                      </div>
+                    </div>
+                    <div id="sim-c-res" class="m-sub">Líquida: 0 • Branco: 40</div>
+                  </div>
+
+                  <!-- Específicos -->
+                  <div class="milestone-card">
+                    <div class="m-title">Específicos (50 itens • Mín. 16)</div>
+                    <div class="grid grid-2" style="gap:8px;">
+                      <div>
+                        <label class="label">Certas (+1)</label>
+                        <input type="number" id="sim-e-c" min="0" max="50" value="0" oninput="calcSimuladoPreview()" class="input" />
+                      </div>
+                      <div>
+                        <label class="label">Erradas (-1)</label>
+                        <input type="number" id="sim-e-e" min="0" max="50" value="0" oninput="calcSimuladoPreview()" class="input" />
+                      </div>
+                    </div>
+                    <div id="sim-e-res" class="m-sub">Líquida: 0 • Branco: 50</div>
+                  </div>
+                </div>
+
+                <!-- Resultado Geral do Preview -->
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px;border-radius:var(--radius-md);background:var(--bg-subtle);border:1px solid var(--border);">
+                  <div>
+                    <div style="font-size:12px;color:var(--text-muted);font-weight:600;">NOTA FINAL LÍQUIDA (Mínimo total: 38 pts)</div>
+                    <div id="sim-total-preview" style="font-size:24px;font-weight:800;">0,00 / 120</div>
+                  </div>
+                  <div id="sim-status-preview" class="badge badge-neutral">Preencha os acertos e erros</div>
+                  <button type="submit" class="btn btn-primary">Salvar Simulado no Histórico</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Histórico de Simulados -->
+            <div class="card">
+              <div class="card-title"><span>Histórico &amp; Evolução</span></div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Data</th>
+                      <th class="text-center">Básicos (≥8)</th>
+                      <th class="text-center">Compl. (≥12)</th>
+                      <th class="text-center">Espec. (≥16)</th>
+                      <th class="text-center">Total (≥38)</th>
+                      <th class="text-center">Situação</th>
+                      <th class="text-right">Ação</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sim-history-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- ABA 5: DISCURSIVAS (REDAÇÃO + ESTUDO DE CASO)                   -->
+        <!-- =============================================================== -->
+        <section id="tab-discursivas" class="tab-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Discursivas — Redação + Estudo de Caso</h1>
+              <p class="page-sub">Etapas 2 e 3 (01/08/2027) • 40 pts cada (mínimo 20 pts) • 20 a 30 linhas.</p>
+            </div>
+            <!-- Timer Configurável -->
+            <div class="timer-box">
+              <select id="disc-timer-mode" class="select" style="width:auto;padding:5px 8px;font-size:12px;" onchange="resetDiscTimer()">
+                <option value="90">90 min (1 prova)</option>
+                <option value="180">180 min (Conjunta)</option>
+              </select>
+              <span id="disc-timer-display" class="timer-digits">90:00</span>
+              <button class="btn btn-primary btn-sm" id="disc-timer-btn" onclick="toggleDiscTimer()">Iniciar</button>
+              <button class="btn btn-secondary btn-sm" onclick="resetDiscTimer()">Reset</button>
+            </div>
+          </div>
+
+          <div class="grid grid-3">
+            <!-- Editor (2 colunas) -->
+            <div class="card" style="grid-column: span 2;">
+              <div class="stack" style="gap:14px;">
+                <div class="grid grid-2" style="gap:12px;">
+                  <div>
+                    <label class="label">Modalidade</label>
+                    <select id="disc-modality" class="select" onchange="populateDiscThemes()">
+                      <option value="redacao">Redação (Texto Dissertativo-Argumentativo)</option>
+                      <option value="estudo_caso">Estudo de Caso (Questão Prática Docente — até 4 itens)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="label">Banco de Temas Sugeridos</label>
+                    <select id="disc-theme" class="select"></select>
+                  </div>
+                </div>
+
+                <div>
+                  <textarea id="disc-text" class="textarea" rows="13" oninput="updateDiscLines()" placeholder="Redija seu texto aqui (meta oficial: 20 a 30 linhas)..."></textarea>
+                  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;">
+                    <span id="disc-word-count" style="font-size:12px;color:var(--text-muted);">0 palavras • 0 caracteres</span>
+                    <span id="disc-line-badge" class="badge badge-neutral">Estimativa: 0 / 30 linhas</span>
+                  </div>
+                </div>
+
+                <div style="display:flex;justify-content:flex-end;">
+                  <button class="btn btn-primary" onclick="saveDiscursiva()">Salvar Treino no Histórico</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Calculadora Oficial do Edital -->
+            <div class="card">
+              <div class="card-title"><span>Fórmula Oficial Quadrix</span></div>
+              <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:14px;background:var(--bg-subtle);padding:8px 10px;border-radius:var(--radius-sm);font-family:monospace;">
+                [(CAC × 7,5) + (OT × 1,5) + (DLP × 1)] ÷ 0,75
+              </div>
+
+              <div class="stack" style="gap:14px;">
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:4px;">
+                    <span>CAC (Conteúdo e Comando)</span>
+                    <span id="val-cac">2.0</span>
+                  </div>
+                  <input type="range" id="sl-cac" min="0" max="3" step="0.25" value="2" oninput="calcDiscursivaScore()" />
+                </div>
+
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:4px;">
+                    <span>OT (Organização Textual)</span>
+                    <span id="val-ot">2.0</span>
+                  </div>
+                  <input type="range" id="sl-ot" min="0" max="3" step="0.25" value="2" oninput="calcDiscursivaScore()" />
+                </div>
+
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:4px;">
+                    <span>DLP (Domínio Língua Port.)</span>
+                    <span id="val-dlp">2.0</span>
+                  </div>
+                  <input type="range" id="sl-dlp" min="0" max="3" step="0.25" value="2" oninput="calcDiscursivaScore()" />
+                </div>
+
+                <div style="padding:14px;border-radius:var(--radius-md);background:var(--bg-subtle);text-align:center;margin-top:6px;">
+                  <div style="font-size:11.5px;color:var(--text-muted);font-weight:600;">NOTA ESTIMADA (MÁX. 40,00)</div>
+                  <div id="disc-score-result" style="font-size:30px;font-weight:800;margin:4px 0;">26,67</div>
+                  <span id="disc-score-status" class="badge badge-success">✓ Aprovado (≥ 20,00 pts)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Histórico de Discursivas -->
+          <div class="card" style="margin-top:18px;">
+            <div class="card-title"><span>Histórico de Redações &amp; Estudos de Caso</span></div>
+            <div id="disc-history-list" class="stack" style="gap:10px;"></div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- ABA 6: CADERNO DE ERROS (FLASHCARDS)                            -->
+        <!-- =============================================================== -->
+        <section id="tab-flashcards" class="tab-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Caderno de Erros (Flashcards)</h1>
+              <p class="page-sub">Transforme cada pegadinha da banca Quadrix em revisão ativa rápida.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-3">
+            <!-- Formulário Novo Card -->
+            <div class="card">
+              <div class="card-title"><span>Novo Flashcard</span></div>
+              <form onsubmit="addFlashcard(event)" class="stack" style="gap:12px;">
+                <div>
+                  <label class="label">Bloco / Disciplina</label>
+                  <select id="fc-block" class="select">
+                    <option value="Básicos">Conhecimentos Básicos</option>
+                    <option value="Complementares">Conhecimentos Complementares</option>
+                    <option value="Específicos">Conhecimentos Específicos</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="label">Frente (Pegadinha / Erro)</label>
+                  <textarea id="fc-front" rows="3" required class="textarea" placeholder="Ex: Segundo a LC 840/2011, o prazo para entrar em exercício é de 15 dias..."></textarea>
+                </div>
+                <div>
+                  <label class="label">Verso (Gabarito / Lei Seca)</label>
+                  <textarea id="fc-back" rows="3" required class="textarea" placeholder="Ex: ERRADO! Na LC 840/2011 o prazo para exercício é de 5 dias úteis (posse = 30 dias)."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Adicionar Flashcard</button>
+              </form>
+            </div>
+
+            <!-- Palco de Estudo (2 colunas) -->
+            <div class="card" style="grid-column: span 2; display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+                <div class="filter-bar">
+                  <button class="pill active" data-fcf="all" onclick="setFcFilter('all')">Todos</button>
+                  <button class="pill" data-fcf="Básicos" onclick="setFcFilter('Básicos')">Básicos</button>
+                  <button class="pill" data-fcf="Complementares" onclick="setFcFilter('Complementares')">Complementares</button>
+                  <button class="pill" data-fcf="Específicos" onclick="setFcFilter('Específicos')">Específicos</button>
+                </div>
+                <span id="fc-counter" style="font-size:12.5px;font-weight:700;color:var(--text-muted);">0 / 0</span>
+              </div>
+
+              <div id="fc-stage"></div>
+
+              <div id="fc-nav" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--border);">
+                <div style="display:flex;gap:8px;">
+                  <button class="btn btn-secondary btn-sm" onclick="prevFc()">← Anterior</button>
+                  <button class="btn btn-secondary btn-sm" onclick="nextFc()">Próximo →</button>
+                </div>
+                <button class="btn btn-danger btn-sm" onclick="deleteCurrentFc()">🗑 Excluir Card</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast-wrap" class="toast-wrap"></div>
+
+  <script>
+    // =========================================================================
+    // 1. DADOS BASE E CONFIGURAÇÃO DO EDITAL Nº 50/2026 (SEEDF - CARGO 6)
+    // =========================================================================
+    const STORAGE_KEY = 'prep_seedf_2026_ciencias_v1';
+
+    const MILESTONES = [
+      { id: 'tese', title: 'Entrega da Tese', date: '2026-12-23T18:00:00', sub: '23/12/2026' },
+      { id: 'isencao', title: 'Isenção SEEDF (Mesário)', date: '2027-01-07T10:00:00', sub: '07 e 08/01/2027 • SÓ 2 DIAS!', alert2Days: true },
+      { id: 'defesa', title: 'Defesa do Doutorado', date: '2027-01-22T09:00:00', sub: '22/01/2027' },
+      { id: 'inscricao', title: 'Inscrições SEEDF', date: '2027-01-26T10:00:00', sub: '26/01 a 08/03/2027' },
+      { id: 'objetiva', title: 'Prova Objetiva SEEDF', date: '2027-05-16T08:00:00', sub: '16/05/2027 • Manhã', highlight: true },
+      { id: 'discursiva', title: 'Provas Discursivas', date: '2027-08-01T08:00:00', sub: '01/08/2027 • Red. + Caso' },
+      { id: 'titulos', title: 'Envio de Títulos', date: '2027-10-05T10:00:00', sub: '05 a 07/10/2027' }
+    ];
+
+    const DISC_THEMES = {
+      redacao: [
+        'A educação inclusiva e o combate ao capacitismo na Rede Pública de Ensino do DF: desafios da atuação docente.',
+        'Recomposição das aprendizagens na Educação Básica pública diante das desigualdades socioeducacionais.',
+        'Educação ambiental, sustentabilidade e formação cidadã como eixos transversais no Ensino Fundamental.'
+      ],
+      estudo_caso: [
+        'Estudo de Caso 1 (Ciências): Turma de 8º ano com estudante com TEA e defasagem em conceitos de energia e óptica. Proponha adequação curricular, metodologia ativa e avaliação formativa.',
+        'Estudo de Caso 2 (Ciências): Projeto interdisciplinar de Educação Ambiental e ISTs/saúde no 7º/8º ano articulado ao PPP, à BNCC e ao Currículo em Movimento do DF.',
+        'Estudo de Caso 3 (Ciências): Baixo rendimento em Química básica (misturas, substâncias e reações) no 9º ano. Elabore plano de recomposição de aprendizagens e uso seguro de práticas experimentais.'
+      ]
+    };
+
+    function buildDefaultEdital() {
+      const blocks = {
+        basicos: [
+          'Língua Portuguesa',
+          'Tecnologia na Educação e Informática (incl. SEI 4.0)',
+          'Direito Administrativo e LC 840/2011',
+          'Conhecimentos do DF/RIDE, Políticas p/ Mulheres e Primeiros Socorros'
+        ],
+        complementares: [
+          'CF/88 (arts. 205 a 214)',
+          'LDB (Lei nº 9.394/1996)',
+          'ECA (Lei nº 8.069/1990)',
+          'LBI (Lei Brasileira de Inclusão - Lei nº 13.146/2015)',
+          'LODF (Lei Orgânica do Distrito Federal)',
+          'Regimento Escolar da Rede Pública do DF / Res. CEDF nº 2/2023',
+          'Currículo em Movimento da Educação Básica',
+          'PDE / PNE (Lei nº 15.388/2026)',
+          'Lei nº 5.105/2013 (Carreira Magistério Público)',
+          'Planejamento e Organização do Trabalho Pedagógico',
+          'Tendências Pedagógicas',
+          'Didática e Processos de Ensino-Aprendizagem',
+          'Avaliação Escolar e Recomposição das Aprendizagens',
+          'Educação Inclusiva, AEE e Diversidade / Direitos Humanos',
+          'BNCC (Base Nacional Comum Curricular)'
+        ],
+        especificos: [
+          'Seres vivos e ambiente (vírus a angiospermas/animais)',
+          'Citologia e Histologia (tecidos animais e vegetais)',
+          'Reprodução, Genética, Sexualidade e ISTs',
+          'Evolução (origem da vida e evolução humana)',
+          'Misturas, Substâncias e Química Básica (átomos, reações, gases)',
+          'Ondas, Energia, Óptica e Física Básica (luz, visão, energia)',
+          'Terra, Espaço, Atmosfera e Condições de Sobrevivência',
+          'Metodologia de Ensino de Ciências e Ensino Integrado',
+          'Educação Ambiental e Projeto Genoma Humano',
+          'BNCC Ciências e Currículo em Movimento (Ensino Fundamental)'
+        ]
+      };
+      const list = [];
+      let id = 1;
+      Object.entries(blocks).forEach(([block, items]) => {
+        items.forEach(name => {
+          list.push({ id: 't_' + (id++), block, name, status: 'nao_iniciado' });
+        });
+      });
+      return list;
+    }
+
+    function buildDefaultPhases() {
+      return [
+        {
+          id: 'p1', num: 1, name: 'Fase 1: Recesso + Slides da Defesa',
+          period: '26/12/2026 a 21/01/2027 (4 sem.)', meta: '20h/sem', hoursLogged: 0,
+          tasks: [
+            { id: 'p1t1', text: 'Sem. 1 (26/12–01/01): Português (Quadrix) + LC 840/2011 + CF/88 (arts. 205–214)', done: false },
+            { id: 'p1t2', text: 'Sem. 2 (02/01–08/01): PEDIR ISENÇÃO MESÁRIO (07–08/01!) + LDB + ECA', done: false },
+            { id: 'p1t3', text: 'Sem. 3 (09/01–15/01): LODF + DF/RIDE + Lei 5.105/2013 + Primeiros Socorros/SEI', done: false },
+            { id: 'p1t4', text: 'Sem. 4 (16/01–21/01): Revisão Básicos + LBI + Ensaio final da Defesa (22/01)', done: false }
+          ]
+        },
+        {
+          id: 'p2', num: 2, name: 'Fase 2: Janela de Ouro Pós-Defesa',
+          period: '25/01/2027 a 15/02/2027 (3 sem.)', meta: '28h/sem', hoursLogged: 0,
+          tasks: [
+            { id: 'p2t1', text: 'Sem. 5 (25/01–31/01): Fazer inscrição (abre 26/01) + Currículo em Movimento + Tendências + Didática', done: false },
+            { id: 'p2t2', text: 'Sem. 6 (01/02–07/02): Educação Inclusiva/AEE + Direitos Humanos + Avaliação + PNE/PDE', done: false },
+            { id: 'p2t3', text: 'Sem. 7 (08/02–15/02): Fechar Química (misturas/reações) e Física (ondas/óptica/energia) de Ciências', done: false }
+          ]
+        },
+        {
+          id: 'p3', num: 3, name: 'Fase 3: Volta às Aulas + Baterias Quadrix',
+          period: '16/02/2027 a 25/04/2027 (10 sem.)', meta: '15h/sem', hoursLogged: 0,
+          tasks: [
+            { id: 'p3t1', text: 'Semanas 8–10: Revisão ativa de Biologia (Específicos) + baterias diárias Quadrix (+1/-1)', done: false },
+            { id: 'p3t2', text: 'Semanas 11–13: Ataque aos pontos fracos em Complementares + Simulado Diagnóstico #1 e #2', done: false },
+            { id: 'p3t3', text: 'Semanas 14–17: Foco 70% questões Quadrix + BNCC Ciências + Metodologia de Ensino', done: false }
+          ]
+        },
+        {
+          id: 'p4', num: 4, name: 'Fase 4: Reta Final Objetiva',
+          period: '26/04/2027 a 15/05/2027 (3 sem.)', meta: '16h/sem', hoursLogged: 0,
+          tasks: [
+            { id: 'p4t1', text: 'Sem. 18 (26/04–02/05): Revisão de Lei Seca (LDB, ECA, LC 840, LODF, Lei 5.105) + Simulado 3h', done: false },
+            { id: 'p4t2', text: 'Sem. 19 (03/05–09/05): Revisão total do Caderno de Erros (Flashcards) + Simulado 3h', done: false },
+            { id: 'p4t3', text: 'Sem. 20 (10/05–15/05): Revisão leve de fórmulas/artigos + Descanso total no sábado (Prova 16/05)', done: false }
+          ]
+        },
+        {
+          id: 'p5', num: 5, name: 'Fase 5: Pós-Objetiva (Redação + Estudo de Caso)',
+          period: '17/05/2027 a 31/07/2027 (11 sem.)', meta: '12h/sem', hoursLogged: 0,
+          tasks: [
+            { id: 'p5t1', text: 'Maio/Junho: 2 textos por semana (1 Redação + 1 Estudo de Caso) com foco no critério CAC', done: false },
+            { id: 'p5t2', text: 'Julho: Simulados conjuntos de 3h (Redação + Estudo de Caso no mesmo turno da manhã)', done: false },
+            { id: 'p5t3', text: 'Agilizar Declaração de Conclusão + Histórico do Doutorado na UnB para Títulos (05–07/10)', done: false }
+          ]
+        }
+      ];
+    }
+
+    const DEFAULT_FLASHCARDS = [
+      {
+        id: 'fc1',
+        block: 'Básicos',
+        front: 'Na LC nº 840/2011, o prazo para o servidor empossado entrar em exercício é de 15 dias corridos.',
+        back: 'ERRADO! Na LC 840/2011, a posse ocorre em até 30 dias da nomeação, mas o EXERCÍCIO deve ocorrer em até 5 dias úteis contados da posse.'
+      },
+      {
+        id: 'fc2',
+        block: 'Complementares',
+        front: 'No Atendimento Educacional Especializado (AEE), o atendimento substitui o ensino regular nas classes comuns.',
+        back: 'ERRADO! O AEE tem caráter COMPLEMENTAR (deficiências/TEA) ou SUPLEMENTAR (altas habilidades/superdotação), nunca substitutivo à escolarização.'
+      },
+      {
+        id: 'fc3',
+        block: 'Específicos',
+        front: 'Na óptica geométrica, a miopia é corrigida com lentes divergentes (bicôncavas), pois a imagem se forma antes da retina.',
+        back: 'CERTO! Na miopia o globo ocular é alongado (imagem antes da retina), exigindo lente divergente; na hipermetropia usa-se lente convergente.'
+      }
+    ];
+
+    function getDefaultState() {
+      return {
+        darkMode: false,
+        titles: { doutorado: true, mestrado: true, espec: 0, aprov: 0.48 },
+        phases: buildDefaultPhases(),
+        edital: buildDefaultEdital(),
+        simulados: [],
+        discursivas: [],
+        flashcards: DEFAULT_FLASHCARDS
+      };
+    }
+
+    let state = loadState();
+    let activeTab = 'painel';
+    let phaseFilter = 'all';
+    let editalBlockFilter = 'all';
+    let fcFilter = 'all';
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        return { ...getDefaultState(), ...JSON.parse(raw) };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Erro ao salvar no navegador.', 'error');
+      }
+    }
+
+    // =========================================================================
+    // 2. NAVEGAÇÃO, TEMA E BACKUP JSON
+    // =========================================================================
+    const TAB_NAMES = {
+      painel: 'Painel & Marcos',
+      cronograma: 'Cronograma (5 Fases)',
+      edital: 'Edital Verticalizado',
+      simulados: 'Simulados (Quadrix)',
+      discursivas: 'Discursivas (Red. + Caso)',
+      flashcards: 'Caderno de Erros'
+    };
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+      const el = document.getElementById('tab-' + tab);
+      if (el) el.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      document.getElementById('mobile-title').textContent = TAB_NAMES[tab] || 'Prep SEEDF';
+      toggleMobileMenu(false);
+
+      if (tab === 'painel') renderPainel();
+      if (tab === 'cronograma') renderCronograma();
+      if (tab === 'edital') renderEdital();
+      if (tab === 'simulados') renderSimulados();
+      if (tab === 'discursivas') renderDiscursivasHistory();
+      if (tab === 'flashcards') renderFlashcards();
+    }
+
+    function toggleMobileMenu(open) {
+      document.getElementById('sidebar').classList.toggle('open', open);
+      document.getElementById('mobile-overlay').classList.toggle('open', open);
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', !!state.darkMode);
+      document.getElementById('theme-btn').textContent = state.darkMode ? '☀️ Claro' : '🌙 Escuro';
+    }
+
+    function toggleDarkMode() {
+      state.darkMode = !state.darkMode;
+      saveState();
+      applyTheme();
+    }
+
+    function showToast(msg, type = 'success') {
+      const wrap = document.getElementById('toast-wrap');
+      const div = document.createElement('div');
+      div.className = 'toast ' + type;
+      div.textContent = msg;
+      wrap.appendChild(div);
+      setTimeout(() => div.remove(), 2800);
+    }
+
+    function exportBackup() {
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `backup_prep_seedf_2026_${new Date().toISOString().split('T')[0]}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Backup JSON exportado!');
+      } catch (e) {
+        showToast('Erro ao exportar backup.', 'error');
+      }
+    }
+
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed.edital || !parsed.phases) throw new Error('inválido');
+          state = { ...getDefaultState(), ...parsed };
+          saveState();
+          applyTheme();
+          switchTab(activeTab);
+          showToast('Backup restaurado com sucesso!');
+        } catch (err) {
+          showToast('Arquivo JSON inválido.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    // =========================================================================
+    // 3. ABA 1: PAINEL & MARCOS + SIMULADOR DE TÍTULOS
+    // =========================================================================
+    function renderPainel() {
+      const now = new Date();
+      document.getElementById('today-label').textContent =
+        'Hoje: ' + now.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
+
+      // Marcos
+      document.getElementById('milestones-grid').innerHTML = MILESTONES.map(m => {
+        const diff = Math.ceil((new Date(m.date) - now) / (1000 * 60 * 60 * 24));
+        const label = diff < 0 ? 'Concluído' : (diff === 0 ? 'É hoje!' : `${diff} dias`);
+        const cls = m.highlight ? 'milestone-card highlight' : (m.alert2Days ? 'milestone-card alert-2days' : 'milestone-card');
+        return `
+          <div class="${cls}">
+            <div class="m-title">${m.title}</div>
+            <div class="m-days">${label}</div>
+            <div class="m-sub">${m.sub}</div>
+          </div>
+        `;
+      }).join('');
+
+      // KPI Edital
+      const domCount = state.edital.filter(t => t.status === 'dominado').length;
+      const edPct = state.edital.length ? Math.round((domCount / state.edital.length) * 100) : 0;
+      document.getElementById('kpi-edital').textContent = edPct + '%';
+      document.getElementById('kpi-edital-sub').textContent = `${domCount} de ${state.edital.length} tópicos dominados`;
+
+      // KPI Cronograma
+      const allT = state.phases.flatMap(p => p.tasks);
+      const doneT = allT.filter(t => t.done).length;
+      const totH = state.phases.reduce((a, p) => a + (Number(p.hoursLogged) || 0), 0);
+      document.getElementById('kpi-crono').textContent = allT.length ? Math.round((doneT / allT.length) * 100) + '%' : '0%';
+      document.getElementById('kpi-crono-sub').textContent = `${doneT}/${allT.length} tarefas • ${totH}h registradas`;
+
+      // KPI Simulado
+      if (state.simulados.length > 0) {
+        const last = state.simulados[0];
+        document.getElementById('kpi-simulado').textContent = last.totalNet + ' pts';
+        document.getElementById('kpi-simulado-sub').textContent = `${formatDateBR(last.date)} • ${last.passed ? 'Aprovado' : 'Abaixo do mín.'}`;
+      } else {
+        document.getElementById('kpi-simulado').textContent = '—';
+        document.getElementById('kpi-simulado-sub').textContent = 'Nenhum simulado salvo';
+      }
+
+      // KPI Flashcards
+      document.getElementById('kpi-fc').textContent = state.flashcards.length;
+
+      // Simulador de Títulos
+      document.getElementById('tit-doutorado').checked = !!state.titles.doutorado;
+      document.getElementById('tit-mestrado').checked = !!state.titles.mestrado;
+      document.getElementById('tit-espec').value = String(state.titles.espec || 0);
+      document.getElementById('tit-aprov').value = String(state.titles.aprov || 0);
+      updateTitlesCalc(false);
+    }
+
+    function updateTitlesCalc(persist = true) {
+      const d = document.getElementById('tit-doutorado').checked;
+      const m = document.getElementById('tit-mestrado').checked;
+      const e = parseFloat(document.getElementById('tit-espec').value) || 0;
+      const a = parseFloat(document.getElementById('tit-aprov').value) || 0;
+      const sum = Math.min(4.0, (d ? 1.76 : 0) + (m ? 0.88 : 0) + e + a);
+      document.getElementById('titles-total-badge').textContent = `Total: ${sum.toFixed(2).replace('.', ',')} / 4,00`;
+      if (persist) {
+        state.titles = { doutorado: d, mestrado: m, espec: e, aprov: a };
+        saveState();
+      }
+    }
+
+    // =========================================================================
+    // 4. ABA 2: CRONOGRAMA (5 FASES)
+    // =========================================================================
+    function setPhaseFilter(val) {
+      phaseFilter = val;
+      document.querySelectorAll('#phase-filters .pill').forEach(p => {
+        p.classList.toggle('active', String(p.dataset.phase) === String(val));
+      });
+      renderCronograma();
+    }
+
+    function renderCronograma() {
+      const totH = state.phases.reduce((a, p) => a + (Number(p.hoursLogged) || 0), 0);
+      document.getElementById('crono-total-hours').textContent = `Total: ${totH}h estudadas`;
+
+      const list = phaseFilter === 'all' ? state.phases : state.phases.filter(p => p.num === phaseFilter);
+      document.getElementById('schedule-list').innerHTML = list.map(p => {
+        const done = p.tasks.filter(t => t.done).length;
+        const pct = Math.round((done / p.tasks.length) * 100);
+        return `
+          <div class="card">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+              <div>
+                <div style="font-weight:700;font-size:15px;">${p.name}</div>
+                <div style="font-size:12px;color:var(--text-muted);">${p.period} • Meta: ${p.meta}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="badge badge-primary">${pct}%</span>
+                <div style="display:flex;align-items:center;gap:4px;">
+                  <input type="number" min="0" step="0.5" value="${p.hoursLogged || 0}" onchange="updatePhaseHours('${p.id}', this.value)" class="input" style="width:74px;padding:5px 8px;font-size:12px;" title="Horas estudadas nesta fase" />
+                  <span style="font-size:12px;color:var(--text-muted);font-weight:600;">h</span>
+                </div>
+              </div>
+            </div>
+            <div class="progress-track" style="margin-bottom:12px;"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <div>
+              ${p.tasks.map(t => `
+                <label class="task-row" style="cursor:pointer;">
+                  <input type="checkbox" ${t.done ? 'checked' : ''} onchange="togglePhaseTask('${p.id}','${t.id}')" />
+                  <span class="${t.done ? 'task-done' : ''}">${escapeHtml(t.text)}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function togglePhaseTask(pId, tId) {
+      const p = state.phases.find(x => x.id === pId);
+      const t = p && p.tasks.find(x => x.id === tId);
+      if (t) {
+        t.done = !t.done;
+        saveState();
+        renderCronograma();
+      }
+    }
+
+    function updatePhaseHours(pId, val) {
+      const p = state.phases.find(x => x.id === pId);
+      if (p) {
+        p.hoursLogged = Math.max(0, parseFloat(val) || 0);
+        saveState();
+        renderCronograma();
+        showToast('Horas da fase atualizadas!');
+      }
+    }
+
+    // =========================================================================
+    // 5. ABA 3: EDITAL VERTICALIZADO
+    // =========================================================================
+    function setEditalBlockFilter(val) {
+      editalBlockFilter = val;
+      document.querySelectorAll('[data-eb]').forEach(p => {
+        p.classList.toggle('active', p.dataset.eb === val);
+      });
+      renderEdital();
+    }
+
+    function cycleTopicStatus(topicId) {
+      const order = ['nao_iniciado', 'em_andamento', 'dominado'];
+      const t = state.edital.find(x => x.id === topicId);
+      if (t) {
+        const next = order[(order.indexOf(t.status) + 1) % order.length];
+        t.status = next;
+        saveState();
+        renderEdital();
+      }
+    }
+
+    function renderEdital() {
+      const meta = [
+        { key: 'basicos', title: 'Conhecimentos Básicos (30 itens • Mín. 8)' },
+        { key: 'complementares', title: 'Conhecimentos Complementares (40 itens • Mín. 12)' },
+        { key: 'especificos', title: 'Conhecimentos Específicos — Ciências Naturais (50 itens • Mín. 16)' }
+      ].filter(b => editalBlockFilter === 'all' || b.key === editalBlockFilter);
+
+      const stLabel = { nao_iniciado: 'Não iniciado', em_andamento: 'Em andamento', dominado: '✓ Dominado' };
+      const stClass = { nao_iniciado: 'st-nao', em_andamento: 'st-andamento', dominado: 'st-dominado' };
+
+      document.getElementById('edital-blocks').innerHTML = meta.map(b => {
+        const items = state.edital.filter(t => t.block === b.key);
+        const dom = items.filter(t => t.status === 'dominado').length;
+        const pct = items.length ? Math.round((dom / items.length) * 100) : 0;
+        return `
+          <div class="card" style="padding:0;overflow:hidden;">
+            <div style="padding:16px 20px;border-bottom:1px solid var(--border);background:var(--bg-subtle);">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+                <strong style="font-size:14.5px;">${b.title}</strong>
+                <span class="badge badge-primary">${dom}/${items.length} dominados (${pct}%)</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </div>
+            <div>
+              ${items.map(t => `
+                <div class="topic-row">
+                  <span class="topic-name">${escapeHtml(t.name)}</span>
+                  <button class="status-btn ${stClass[t.status]}" onclick="cycleTopicStatus('${t.id}')">${stLabel[t.status]}</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. ABA 4: SIMULADOS (QUADRIX)
+    // =========================================================================
+    function calcSimuladoPreview() {
+      const bc = +document.getElementById('sim-b-c').value || 0;
+      const be = +document.getElementById('sim-b-e').value || 0;
+      const cc = +document.getElementById('sim-c-c').value || 0;
+      const ce = +document.getElementById('sim-c-e').value || 0;
+      const ec = +document.getElementById('sim-e-c').value || 0;
+      const ee = +document.getElementById('sim-e-e').value || 0;
+
+      const bNet = bc - be, bBlk = Math.max(0, 30 - bc - be);
+      const cNet = cc - ce, cBlk = Math.max(0, 40 - cc - ce);
+      const eNet = ec - ee, eBlk = Math.max(0, 50 - ec - ee);
+      const totNet = bNet + cNet + eNet;
+
+      document.getElementById('sim-b-res').innerHTML = `Líquida: <strong>${bNet}</strong> ${bNet >= 8 ? '✓' : '✗ (<8)'} • Branco: ${bBlk}`;
+      document.getElementById('sim-c-res').innerHTML = `Líquida: <strong>${cNet}</strong> ${cNet >= 12 ? '✓' : '✗ (<12)'} • Branco: ${cBlk}`;
+      document.getElementById('sim-e-res').innerHTML = `Líquida: <strong>${eNet}</strong> ${eNet >= 16 ? '✓' : '✗ (<16)'} • Branco: ${eBlk}`;
+      document.getElementById('sim-total-preview').textContent = `${totNet} / 120`;
+
+      const passed = bNet >= 8 && cNet >= 12 && eNet >= 16 && totNet >= 38;
+      const st = document.getElementById('sim-status-preview');
+      if (bc + be + cc + ce + ec + ee === 0) {
+        st.className = 'badge badge-neutral';
+        st.textContent = 'Preencha os acertos e erros';
+      } else if (passed) {
+        st.className = 'badge badge-success';
+        st.textContent = '✓ APROVADO NOS MÍNIMOS';
+      } else {
+        st.className = 'badge badge-danger';
+        st.textContent = '✗ ELIMINADO (abaixo do mínimo)';
+      }
+      return { bc, be, cc, ce, ec, ee, bNet, cNet, eNet, totNet, passed };
+    }
+
+    function saveSimulado(e) {
+      e.preventDefault();
+      const d = calcSimuladoPreview();
+      if (d.bc + d.be > 30 || d.cc + d.ce > 40 || d.ec + d.ee > 50) {
+        showToast('Acertos + Erros excedem o limite de itens do bloco.', 'error');
+        return;
+      }
+      const date = document.getElementById('sim-date').value || new Date().toISOString().split('T')[0];
+      state.simulados.unshift({
+        id: 'sim_' + Date.now(),
+        date,
+        bNet: d.bNet,
+        cNet: d.cNet,
+        eNet: d.eNet,
+        totalNet: d.totNet,
+        passed: d.passed
+      });
+      saveState();
+      ['sim-b-c','sim-b-e','sim-c-c','sim-c-e','sim-e-c','sim-e-e'].forEach(id => document.getElementById(id).value = 0);
+      calcSimuladoPreview();
+      renderSimulados();
+      showToast('Simulado salvo no histórico!');
+    }
+
+    function deleteSimulado(id) {
+      state.simulados = state.simulados.filter(s => s.id !== id);
+      saveState();
+      renderSimulados();
+      showToast('Simulado removido.');
+    }
+
+    function renderSimulados() {
+      const tbody = document.getElementById('sim-history-body');
+      if (state.simulados.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center" style="padding:20px;color:var(--text-muted);">Nenhum simulado registrado ainda.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = state.simulados.map(s => `
+        <tr>
+          <td>${formatDateBR(s.date)}</td>
+          <td class="text-center" style="font-weight:600;color:${s.bNet >= 8 ? 'var(--success)' : 'var(--danger)'}">${s.bNet}</td>
+          <td class="text-center" style="font-weight:600;color:${s.cNet >= 12 ? 'var(--success)' : 'var(--danger)'}">${s.cNet}</td>
+          <td class="text-center" style="font-weight:600;color:${s.eNet >= 16 ? 'var(--success)' : 'var(--danger)'}">${s.eNet}</td>
+          <td class="text-center" style="font-weight:800;">${s.totalNet}</td>
+          <td class="text-center"><span class="badge ${s.passed ? 'badge-success' : 'badge-danger'}">${s.passed ? 'Aprovado' : 'Eliminado'}</span></td>
+          <td class="text-right"><button class="btn btn-danger btn-sm" onclick="deleteSimulado('${s.id}')">Excluir</button></td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 7. ABA 5: DISCURSIVAS (REDAÇÃO + ESTUDO DE CASO)
+    // =========================================================================
+    let discSeconds = 90 * 60;
+    let discInterval = null;
+
+    function populateDiscThemes() {
+      const mod = document.getElementById('disc-modality').value;
+      const list = DISC_THEMES[mod] || [];
+      document.getElementById('disc-theme').innerHTML = list.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+    }
+
+    function updateDiscTimerUI() {
+      const m = Math.floor(discSeconds / 60);
+      const s = discSeconds % 60;
+      document.getElementById('disc-timer-display').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }
+
+    function toggleDiscTimer() {
+      const btn = document.getElementById('disc-timer-btn');
+      if (discInterval) {
+        clearInterval(discInterval);
+        discInterval = null;
+        btn.textContent = 'Retomar';
+      } else {
+        discInterval = setInterval(() => {
+          if (discSeconds > 0) {
+            discSeconds--;
+            updateDiscTimerUI();
+          } else {
+            clearInterval(discInterval);
+            discInterval = null;
+            btn.textContent = 'Iniciar';
+            showToast('Tempo da discursiva encerrado!', 'error');
+          }
+        }, 1000);
+        btn.textContent = 'Pausar';
+      }
+    }
+
+    function resetDiscTimer() {
+      if (discInterval) { clearInterval(discInterval); discInterval = null; }
+      const mins = parseInt(document.getElementById('disc-timer-mode').value, 10) || 90;
+      discSeconds = mins * 60;
+      updateDiscTimerUI();
+      document.getElementById('disc-timer-btn').textContent = 'Iniciar';
+    }
+
+    function updateDiscLines() {
+      const txt = document.getElementById('disc-text').value;
+      const chars = txt.length;
+      const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+      const estLines = txt.trim()
+        ? txt.split('\n').reduce((acc, line) => acc + Math.max(1, Math.ceil(line.length / 75)), 0)
+        : 0;
+
+      document.getElementById('disc-word-count').textContent = `${words} palavras • ${chars} caracteres`;
+      const b = document.getElementById('disc-line-badge');
+      b.textContent = `Estimativa: ${estLines} / 30 linhas`;
+      if (estLines >= 20 && estLines <= 30) b.className = 'badge badge-success';
+      else if (estLines > 30) b.className = 'badge badge-danger';
+      else b.className = 'badge badge-neutral';
+    }
+
+    function calcDiscursivaScore() {
+      const cac = parseFloat(document.getElementById('sl-cac').value);
+      const ot = parseFloat(document.getElementById('sl-ot').value);
+      const dlp = parseFloat(document.getElementById('sl-dlp').value);
+      document.getElementById('val-cac').textContent = cac.toFixed(2);
+      document.getElementById('val-ot').textContent = ot.toFixed(2);
+      document.getElementById('val-dlp').textContent = dlp.toFixed(2);
+
+      const score = ((cac * 7.5) + (ot * 1.5) + (dlp * 1.0)) / 0.75;
+      document.getElementById('disc-score-result').textContent = score.toFixed(2).replace('.', ',');
+      const st = document.getElementById('disc-score-status');
+      if (score >= 20) {
+        st.className = 'badge badge-success';
+        st.textContent = '✓ Aprovado (≥ 20,00 pts)';
+      } else {
+        st.className = 'badge badge-danger';
+        st.textContent = '✗ Reprovado (< 20,00 pts)';
+      }
+      return score;
+    }
+
+    function saveDiscursiva() {
+      const txt = document.getElementById('disc-text').value.trim();
+      if (!txt) {
+        showToast('Escreva o texto antes de salvar.', 'error');
+        return;
+      }
+      const modality = document.getElementById('disc-modality').value;
+      const theme = document.getElementById('disc-theme').value;
+      const score = calcDiscursivaScore();
+      state.discursivas.unshift({
+        id: 'd_' + Date.now(),
+        date: new Date().toISOString().split('T')[0],
+        modality: modality === 'redacao' ? 'Redação' : 'Estudo de Caso',
+        theme,
+        text: txt,
+        score: score.toFixed(2)
+      });
+      saveState();
+      document.getElementById('disc-text').value = '';
+      updateDiscLines();
+      renderDiscursivasHistory();
+      showToast('Treino discursivo salvo!');
+    }
+
+    function deleteDiscursiva(id) {
+      state.discursivas = state.discursivas.filter(d => d.id !== id);
+      saveState();
+      renderDiscursivasHistory();
+    }
+
+    function renderDiscursivasHistory() {
+      const box = document.getElementById('disc-history-list');
+      if (state.discursivas.length === 0) {
+        box.innerHTML = `<div style="font-size:13px;color:var(--text-muted);text-align:center;padding:12px;">Nenhum treino discursivo salvo ainda.</div>`;
+        return;
+      }
+      box.innerHTML = state.discursivas.map(d => `
+        <details class="milestone-card">
+          <summary style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;">
+            <div>
+              <span class="badge badge-primary">${d.modality}</span>
+              <strong style="font-size:13px;margin-left:6px;">${formatDateBR(d.date)} • Nota: ${String(d.score).replace('.', ',')} / 40</strong>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">${escapeHtml(d.theme)}</div>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteDiscursiva('${d.id}')">Excluir</button>
+          </summary>
+          <p style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:13px;white-space:pre-wrap;">${escapeHtml(d.text)}</p>
+        </details>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 8. ABA 6: CADERNO DE ERROS (FLASHCARDS)
+    // =========================================================================
+    function setFcFilter(val) {
+      fcFilter = val;
+      fcIndex = 0;
+      fcFlipped = false;
+      document.querySelectorAll('[data-fcf]').forEach(p => {
+        p.classList.toggle('active', p.dataset.fcf === val);
+      });
+      renderFlashcards();
+    }
+
+    function getFilteredFcs() {
+      return fcFilter === 'all' ? state.flashcards : state.flashcards.filter(c => c.block === fcFilter);
+    }
+
+    function addFlashcard(e) {
+      e.preventDefault();
+      const block = document.getElementById('fc-block').value;
+      const front = document.getElementById('fc-front').value.trim();
+      const back = document.getElementById('fc-back').value.trim();
+      if (!front || !back) return;
+      state.flashcards.unshift({ id: 'fc_' + Date.now(), block, front, back });
+      saveState();
+      document.getElementById('fc-front').value = '';
+      document.getElementById('fc-back').value = '';
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcards();
+      showToast('Flashcard adicionado!');
+    }
+
+    function flipFc() {
+      fcFlipped = !fcFlipped;
+      const card = document.getElementById('fc-card-el');
+      if (card) card.classList.toggle('flipped', fcFlipped);
+    }
+
+    function prevFc() {
+      const list = getFilteredFcs();
+      if (!list.length) return;
+      fcIndex = (fcIndex - 1 + list.length) % list.length;
+      fcFlipped = false;
+      renderFlashcards();
+    }
+
+    function nextFc() {
+      const list = getFilteredFcs();
+      if (!list.length) return;
+      fcIndex = (fcIndex + 1) % list.length;
+      fcFlipped = false;
+      renderFlashcards();
+    }
+
+    function deleteCurrentFc() {
+      const list = getFilteredFcs();
+      if (!list.length) return;
+      const targetId = list[fcIndex].id;
+      state.flashcards = state.flashcards.filter(c => c.id !== targetId);
+      saveState();
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcards();
+      showToast('Flashcard excluído.');
+    }
+
+    function renderFlashcards() {
+      const list = getFilteredFcs();
+      const stage = document.getElementById('fc-stage');
+      const counter = document.getElementById('fc-counter');
+      const nav = document.getElementById('fc-nav');
+
+      if (!list.length) {
+        counter.textContent = '0 / 0';
+        nav.style.opacity = '0.4';
+        nav.style.pointerEvents = 'none';
+        stage.innerHTML = `<div style="text-align:center;padding:48px 16px;color:var(--text-muted);font-size:13.5px;">Nenhum flashcard neste filtro. Crie um novo cartão ao lado!</div>`;
+        return;
+      }
+
+      if (fcIndex >= list.length) fcIndex = 0;
+      const c = list[fcIndex];
+      counter.textContent = `${fcIndex + 1} / ${list.length}`;
+      nav.style.opacity = '1';
+      nav.style.pointerEvents = 'auto';
+
+      stage.innerHTML = `
+        <div class="fc-scene" onclick="flipFc()">
+          <div id="fc-card-el" class="fc-card ${fcFlipped ? 'flipped' : ''}">
+            <div class="fc-face">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="badge badge-primary">${escapeHtml(c.block)}</span>
+                <span style="font-size:11px;color:var(--text-muted);font-weight:600;">FRENTE • Clique para virar</span>
+              </div>
+              <p style="font-size:15px;font-weight:600;margin:16px 0;">${escapeHtml(c.front)}</p>
+              <div style="font-size:11px;color:var(--text-muted);">Padrão Quadrix (+1 / -1)</div>
+            </div>
+            <div class="fc-face fc-back">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="badge badge-success">GABARITO / LEI SECA</span>
+                <span style="font-size:11px;color:#5eead4;font-weight:600;">VERSO</span>
+              </div>
+              <p style="font-size:14.5px;margin:16px 0;line-height:1.55;">${escapeHtml(c.back)}</p>
+              <div style="font-size:11px;color:#94a3b8;">Clique novamente para voltar à frente</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. HELPERS & INICIALIZAÇÃO
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatDateBR(iso) {
+      if (!iso) return '—';
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    window.onload = function() {
+      applyTheme();
+      document.getElementById('sim-date').value = new Date().toISOString().split('T')[0];
+      populateDiscThemes();
+      calcDiscursivaScore();
+      calcSimuladoPreview();
+      switchTab('painel');
+    };
+  </script>
+</body>
+</html>
